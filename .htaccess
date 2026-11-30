@@ -5,3 +5,9 @@ RewriteRule ^(?:[a-z]{2}/)?tienda(?:/|$) https://alquilerbarcostenerife.com/ [R=
 
 # Former services landing page; current home lists the available services.
 RewriteRule ^services1/?$ https://alquilerbarcostenerife.com/ [R=301,L,NE]
+
+# Legacy information pages replaced by the current single-page site.
+RewriteRule ^about-us/?$ https://alquilerbarcostenerife.com/ [R=301,L,NE]
+RewriteRule ^contact-us/?$ https://alquilerbarcostenerife.com/#reservar [R=301,L,NE]
+# The retired German/Italian pages now use the maintained English version.
+RewriteRule ^(?:en|de|it)/(?:about-us|contact-us|services1)/?$ https://alquilerbarcostenerife.com/en/ [R=301,L,NE]
