@@ -1,6 +1,21 @@
 # Redirect legacy product URLs from the previous shop.
 # These products no longer exist; send visitors and search engines to the current site.
 RewriteEngine On
+
+# Keep existing ownership-verification files reachable without a redirect.
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^google[A-Za-z0-9_-]+\.html$ - [L]
+
+# Direct client requests only: do not redirect Apache's own DirectoryIndex lookup.
+RewriteCond %{THE_REQUEST} "\s/+index\.html(?:[?\s])"
+RewriteRule ^index\.html$ https://alquilerbarcostenerife.com/ [R=301,L]
+RewriteCond %{THE_REQUEST} "\s/+en/index\.html(?:[?\s])"
+RewriteRule ^en/index\.html$ https://alquilerbarcostenerife.com/en/ [R=301,L]
+
+# Verified legacy language entry point and the exact former legal pages.
+RewriteRule ^en-gb/?$ https://alquilerbarcostenerife.com/en/ [R=301,L]
+RewriteRule ^aviso---politica-de-privacidad---politica-de-cookies---terminos-condiciones/?$ https://alquilerbarcostenerife.com/#legal [R=301,L,NE]
+RewriteRule ^en-gb/aviso-politica-de-privacidad-politica-de-cookies-terminos-condiciones/?$ https://alquilerbarcostenerife.com/en/#legal [R=301,L,NE]
 RewriteRule ^(?:[a-z]{2}/)?tienda(?:/|$) https://alquilerbarcostenerife.com/ [R=301,L,NE]
 
 # Former services landing page; current home lists the available services.
@@ -11,3 +26,7 @@ RewriteRule ^about-us/?$ https://alquilerbarcostenerife.com/ [R=301,L,NE]
 RewriteRule ^contact-us/?$ https://alquilerbarcostenerife.com/#reservar [R=301,L,NE]
 # The retired German/Italian pages now use the maintained English version.
 RewriteRule ^(?:en|de|it)/(?:about-us|contact-us|services1)/?$ https://alquilerbarcostenerife.com/en/ [R=301,L,NE]
+
+# Consolidate duplicate hosts without dropping the path or its query string.
+RewriteCond %{HTTP_HOST} ^www\.alquilerbarcostenerife\.com(?::[0-9]+)?$ [NC]
+RewriteRule ^ https://alquilerbarcostenerife.com%{REQUEST_URI} [R=301,L,NE]
